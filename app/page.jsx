@@ -24,6 +24,7 @@ import SiteFooter from "../components/SiteFooter";
 import { FaCircle, FaWhatsapp } from "react-icons/fa";
 import { FaAngleLeft,FaAngleRight } from "react-icons/fa6";
 import { PiCalendarDots } from "react-icons/pi";
+import { getServiceHref } from "../data/service-pages";
 const statIcons = {
   users: UsersRound,
   user: UserRound,
@@ -113,7 +114,7 @@ function Services() {
       <div className="service-grid">
         {siteContent.services.items.map((service) => {
           return (
-            <a className="service-card" href="#contact" key={service.title}>
+            <a className="service-card" href={getServiceHref(service.title)} key={service.title}>
               <span className="service-icon">
                 <img
                   className="service-icon-image"
@@ -602,21 +603,24 @@ function Closing() {
   const siteContent = useSiteContent();
 
   return (
-    <section className="closing section-pad">
-      <img src="/closing-bg.jpg" alt="" className="closing-bg" aria-hidden="true" />
-      <div className="closing-mandala" aria-hidden="true">
-        ☼
-      </div>
-      <div className="closing-copy">
-        <h2>{siteContent.closing.title}</h2>
-        <p>{siteContent.closing.eyebrow}</p>
-        <a className="button button--gold" href="#contact">
-          <PiCalendarDots size={16} aria-hidden="true" />
-          {siteContent.closing.action}
-          <ArrowUpRight size={16} />
+    <section className="closing">
+      <img
+        src="/astrology-banner-background.png"
+        alt=""
+        className="closing-bg"
+        aria-hidden="true"
+      />
+      <div className="closing-scrim" aria-hidden="true" />
+      <div className="closing-inner section-pad">
+        <div className="closing-copy">
+          <h2>{siteContent.closing.title}</h2>
+          <p>{siteContent.closing.eyebrow}</p>
+        </div>
+        <a className="svc-btn-gold closing-btn" href="#contact">
+          <span>{siteContent.closing.action}</span>
+          <ArrowRight size={17} aria-hidden="true" />
         </a>
       </div>
-      <div className="closing-sun" aria-hidden="true" />
     </section>
   );
 }

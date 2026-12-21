@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useSiteContent } from "./SiteContentProvider";
+import { getServiceHref } from "../data/service-pages";
 
 const quickLinks = [
   { label: "Home", href: "#home" },
@@ -53,7 +54,7 @@ export default function SiteFooter() {
           <ul>
             {siteContent.services.items.map((service) => (
               <li key={service.title}>
-                <a href={resolveHref("#services")}>{service.title}</a>
+                <a href={getServiceHref(service.title)}>{service.title}</a>
               </li>
             ))}
           </ul>

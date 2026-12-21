@@ -1,22 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { PiCalendarDots } from "react-icons/pi";
 import { useSiteContent } from "./SiteContentProvider";
+import { serviceDropdownItems } from "../data/service-pages";
 
 export default function SiteHeader() {
   const siteContent = useSiteContent();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const homeHref = pathname === "/" ? "#home" : "/#home";
   const contactHref = pathname === "/" ? "#contact" : "/#contact";
+  const isServiceRoute =
+    pathname === "/astrology" ||
+    pathname === "/vastu" ||
+    pathname === "/palm-reading";
 
   function resolveHref(href) {
     return href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
   }
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setServicesOpen(false);
+      }
+    }
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <header id={pathname === "/" ? "home" : undefined} className="site-header">
@@ -44,7 +70,10 @@ export default function SiteHeader() {
           className="brand"
           href={homeHref}
           aria-label={`${siteContent.brand.name} ${siteContent.ui.homeLinkLabel}`}
-          onClick={() => setMenuOpen(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            setServicesOpen(false);
+          }}
         >
           <span className="brand-mark">{siteContent.brand.mark}</span>
           <span>
@@ -67,7 +96,52 @@ export default function SiteHeader() {
             const isActive =
               item.href === "/about"
                 ? pathname === "/about"
-                : item.href === "#home" && pathname === "/";
+                : item.href === "#home"
+                  ? pathname === "/"
+                  : item.label === "Services" && isServiceRoute;
+
+            if (item.label === "Services") {
+              return (
+                <div
+                  className={`nav-dropdown${servicesOpen ? " nav-dropdown--open" : ""}`}
+                  key={item.label}
+                  ref={dropdownRef}
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <button
+                    type="button"
+                    className={`nav-link nav-dropdown-trigger${isActive ? " nav-link--active" : ""}`}
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setServicesOpen((open) => !open)}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={12}
+                      className={`nav-dropdown-caret${servicesOpen ? " nav-dropdown-caret--open" : ""}`}
+                    />
+                  </button>
+                  <div className="nav-dropdown-menu" role="menu">
+                    {serviceDropdownItems.map((sub) => (
+                      <a
+                        key={sub.href}
+                        href={sub.href}
+                        role="menuitem"
+                        className={`nav-dropdown-item${pathname === sub.href ? " nav-dropdown-item--active" : ""}`}
+                        onClick={() => {
+                          setServicesOpen(false);
+                          setMenuOpen(false);
+                        }}
+                      >
+                        <strong>{sub.label}</strong>
+                        <small>{sub.description}</small>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
 
             return (
               <a
@@ -77,7 +151,6 @@ export default function SiteHeader() {
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
-                {item.label === "Services" && <ChevronDown size={12} />}
               </a>
             );
           })}
