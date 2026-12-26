@@ -1,11 +1,17 @@
 import ServiceDetailPage from "../../components/ServiceDetailPage";
-import { servicePages } from "../../data/service-pages";
+import { safeReadServicePageContent } from "../../lib/page-content-store";
 
-export const metadata = {
-  title: servicePages.astrology.metaTitle,
-  description: servicePages.astrology.metaDescription,
-};
+export const dynamic = "force-dynamic";
 
-export default function AstrologyPage() {
-  return <ServiceDetailPage data={servicePages.astrology} />;
+export async function generateMetadata() {
+  const data = await safeReadServicePageContent("astrology");
+  return {
+    title: data.metaTitle,
+    description: data.metaDescription,
+  };
+}
+
+export default async function AstrologyPage() {
+  const data = await safeReadServicePageContent("astrology");
+  return <ServiceDetailPage data={data} />;
 }

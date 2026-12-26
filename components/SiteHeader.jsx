@@ -18,8 +18,11 @@ export default function SiteHeader() {
   const contactHref = pathname === "/" ? "#contact" : "/#contact";
   const isServiceRoute =
     pathname === "/astrology" ||
+    pathname.startsWith("/astrology/") ||
     pathname === "/vastu" ||
-    pathname === "/palm-reading";
+    pathname.startsWith("/vastu/") ||
+    pathname === "/palm-reading" ||
+    pathname.startsWith("/palm-reading/");
 
   function resolveHref(href) {
     return href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
@@ -56,7 +59,13 @@ export default function SiteHeader() {
             <a href={`tel:${siteContent.contact.phoneLink}`}>
               <PiCalendarDots size={14} /> {siteContent.contact.phoneDisplay}
             </a>
-            <a href={siteContent.contact.whatsappLink} target="_blank" rel="noreferrer">
+            <a
+              href={`${siteContent.contact.whatsappLink}?text=${encodeURIComponent(
+                "Hello Pandit Krishna Sharma ji, I would like to book a consultation.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
               <FaWhatsapp size={14} /> {siteContent.topBar.whatsappAction}
             </a>
             <a className="top-book" href={contactHref}>
@@ -91,7 +100,9 @@ export default function SiteHeader() {
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
         <nav className={`nav-links ${menuOpen ? "nav-links--open" : ""}`}>
-          {siteContent.navigation.map((item) => {
+          {siteContent.navigation
+            .filter((item) => item.href !== "/admin")
+            .map((item) => {
             const href = resolveHref(item.href);
             const isActive =
               item.href === "/about"
@@ -128,7 +139,14 @@ export default function SiteHeader() {
                         key={sub.href}
                         href={sub.href}
                         role="menuitem"
-                        className={`nav-dropdown-item${pathname === sub.href ? " nav-dropdown-item--active" : ""}`}
+                        className={`nav-dropdown-item${
+                          pathname === sub.href ||
+                          (sub.href === "/astrology" && pathname.startsWith("/astrology/")) ||
+                          (sub.href === "/vastu" && pathname.startsWith("/vastu/")) ||
+                          (sub.href === "/palm-reading" && pathname.startsWith("/palm-reading/"))
+                            ? " nav-dropdown-item--active"
+                            : ""
+                        }`}
                         onClick={() => {
                           setServicesOpen(false);
                           setMenuOpen(false);

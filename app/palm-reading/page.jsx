@@ -1,11 +1,17 @@
 import ServiceDetailPage from "../../components/ServiceDetailPage";
-import { servicePages } from "../../data/service-pages";
+import { safeReadServicePageContent } from "../../lib/page-content-store";
 
-export const metadata = {
-  title: servicePages["palm-reading"].metaTitle,
-  description: servicePages["palm-reading"].metaDescription,
-};
+export const dynamic = "force-dynamic";
 
-export default function PalmReadingPage() {
-  return <ServiceDetailPage data={servicePages["palm-reading"]} />;
+export async function generateMetadata() {
+  const data = await safeReadServicePageContent("palm-reading");
+  return {
+    title: data.metaTitle,
+    description: data.metaDescription,
+  };
+}
+
+export default async function PalmReadingPage() {
+  const data = await safeReadServicePageContent("palm-reading");
+  return <ServiceDetailPage data={data} />;
 }

@@ -80,9 +80,9 @@ export const siteContent = {
     mark: "ॐ",
   },
   contact: {
-    phoneDisplay: "+91 98765 43210",
-    phoneLink: "+919876543210",
-    whatsappLink: "https://wa.me/919876543210",
+    phoneDisplay: "+91 99773 05440",
+    phoneLink: "+919977305440",
+    whatsappLink: "https://wa.me/919977305440",
     email: "hello@krishnasharma.example",
     location: "Available across India & worldwide",
   },
@@ -97,7 +97,6 @@ export const siteContent = {
     { label: "Media", href: "#media" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "Contact Us", href: "#contact" },
-    { label: "Admin Login", href: "/admin" },
   ],
   hero: {
     eyebrowOne: "Find clarity",
@@ -270,14 +269,14 @@ export const adminUi = {
   checking: "Checking admin session…",
   dashboardTitle: "Manage website content",
   dashboardDescription:
-    "Choose a page section, edit its JSON, and save. Updates appear on the public site after it refreshes.",
+    "Choose a page section, edit its JSON, and save to MongoDB. Updates appear on the public site after it refreshes.",
   sectionLabel: "Page section",
   editorLabel: "Section content (JSON)",
   saveAction: "Save changes",
   savingAction: "Saving…",
   logoutAction: "Sign out",
   previewAction: "Preview website",
-  savedMessage: "Changes saved. Refresh the public site to see them.",
+  savedMessage: "Changes saved to MongoDB. Refresh the public site to see them.",
   errors: {
     loginFailed: "Sign-in failed. Check your username and password.",
     sessionFailed: "Could not check the admin session. Please try again.",

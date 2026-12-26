@@ -1,11 +1,17 @@
 import ServiceDetailPage from "../../components/ServiceDetailPage";
-import { servicePages } from "../../data/service-pages";
+import { safeReadServicePageContent } from "../../lib/page-content-store";
 
-export const metadata = {
-  title: servicePages.vastu.metaTitle,
-  description: servicePages.vastu.metaDescription,
-};
+export const dynamic = "force-dynamic";
 
-export default function VastuPage() {
-  return <ServiceDetailPage data={servicePages.vastu} />;
+export async function generateMetadata() {
+  const data = await safeReadServicePageContent("vastu");
+  return {
+    title: data.metaTitle,
+    description: data.metaDescription,
+  };
+}
+
+export default async function VastuPage() {
+  const data = await safeReadServicePageContent("vastu");
+  return <ServiceDetailPage data={data} />;
 }

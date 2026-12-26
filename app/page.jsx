@@ -74,7 +74,9 @@ function Hero() {
           </a>
           <a
             className="button button--outline"
-            href={siteContent.contact.whatsappLink}
+            href={`${siteContent.contact.whatsappLink}?text=${encodeURIComponent(
+              "Hello Pandit Krishna Sharma ji, I would like to book a consultation.",
+            )}`}
             target="_blank"
             rel="noreferrer"
           >

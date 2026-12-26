@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   BedDouble,
@@ -34,6 +35,9 @@ import { PiStarFill } from "react-icons/pi";
 import SiteContentProvider, { useSiteContent } from "./SiteContentProvider";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
+import { getAstrologyLocationHref } from "../data/astrology-locations";
+import { getVastuLocationHref } from "../data/vastu-locations";
+import { getPalmReadingLocationHref } from "../data/palm-reading-locations";
 
 const serviceIconMap = {
   home: Home,
@@ -205,11 +209,9 @@ function ServiceDetailContent({ data }) {
                   const Icon = serviceIconMap[item.icon] || Sparkles;
                   const cleanLabel = item.label.replace(/\n/g, " ");
                   return (
-                    <button
-                      type="button"
+                    <div
                       className="svc-tile"
                       key={cleanLabel}
-                      onClick={() => openBooking("")}
                     >
                       <span className="svc-tile-icon" aria-hidden="true">
                         <Icon size={34} strokeWidth={1.65} />
@@ -222,7 +224,7 @@ function ServiceDetailContent({ data }) {
                           </span>
                         ))}
                       </span>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -261,17 +263,37 @@ function ServiceDetailContent({ data }) {
                   <span className="svc-cities-line" aria-hidden="true" />
                 </div>
                 <div className="svc-city-pills">
-                  {data.citiesSection.cities.map((city) => (
-                    <button
-                      type="button"
-                      className="svc-city-pill"
-                      key={city}
-                      onClick={() => openBooking(city)}
-                    >
-                      <MapPin size={14} aria-hidden="true" />
-                      <span>{city}</span>
-                    </button>
-                  ))}
+                  {data.citiesSection.cities.map((city) => {
+                    const href =
+                      data.slug === "astrology"
+                        ? getAstrologyLocationHref(city)
+                        : data.slug === "vastu"
+                          ? getVastuLocationHref(city)
+                          : data.slug === "palm-reading"
+                            ? getPalmReadingLocationHref(city)
+                            : null;
+
+                    return href ? (
+                      <Link
+                        href={href}
+                        className="svc-city-pill"
+                        key={city}
+                      >
+                        <MapPin size={14} aria-hidden="true" />
+                        <span>{city}</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="svc-city-pill"
+                        key={city}
+                        onClick={() => openBooking(city)}
+                      >
+                        <MapPin size={14} aria-hidden="true" />
+                        <span>{city}</span>
+                      </button>
+                    );
+                  })}
                 </div>
                 <button
                   type="button"
@@ -424,7 +446,7 @@ function ServiceDetailContent({ data }) {
         {/* CLOSING CTA BANNER */}
         <section className="svc-closing">
           <img
-            src="/astrology-banner-background.png"
+            src={data.closing.image || "/astrology-banner-background.png"}
             alt=""
             className="svc-closing-bg"
             aria-hidden="true"
