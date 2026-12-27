@@ -100,16 +100,27 @@ export default function SiteHeader() {
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
         <nav className={`nav-links ${menuOpen ? "nav-links--open" : ""}`}>
-          {siteContent.navigation
-            .filter((item) => item.href !== "/admin")
-            .map((item) => {
+          {(() => {
+            const baseNav = siteContent.navigation.filter((item) => item.href !== "/admin");
+            const hasBlog = baseNav.some((item) => item.href === "/blog");
+            const navItems = hasBlog
+              ? baseNav
+              : [
+                  ...baseNav.slice(0, -1),
+                  { label: "Blog", href: "/blog" },
+                  ...baseNav.slice(-1),
+                ];
+            return navItems;
+          })().map((item) => {
             const href = resolveHref(item.href);
             const isActive =
               item.href === "/about"
                 ? pathname === "/about"
-                : item.href === "#home"
-                  ? pathname === "/"
-                  : item.label === "Services" && isServiceRoute;
+                : item.href === "/blog"
+                  ? pathname === "/blog" || pathname.startsWith("/blog/")
+                  : item.href === "#home"
+                    ? pathname === "/"
+                    : item.label === "Services" && isServiceRoute;
 
             if (item.label === "Services") {
               return (

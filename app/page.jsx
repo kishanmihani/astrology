@@ -21,6 +21,7 @@ import {
 import SiteContentProvider, { useSiteContent } from "../components/SiteContentProvider";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import HomeBlogSection from "../components/HomeBlogSection";
 import { FaCircle, FaWhatsapp } from "react-icons/fa";
 import { FaAngleLeft,FaAngleRight } from "react-icons/fa6";
 import { PiCalendarDots } from "react-icons/pi";
@@ -187,6 +188,23 @@ function About() {
 
 function Achievements() {
   const siteContent = useSiteContent();
+  const certificates = [
+    {
+      src: "/IIVC-XN-2026-00051-basic-17-certificate (1).jpg.jpeg",
+      title: "Basic Vastu Course",
+      alt: "Basic Vastu Course certificate",
+    },
+    {
+      src: "/IIVC-XN-2026-00051-advanced-74-certificate (1).jpg.jpeg",
+      title: "Advanced Vastu Course",
+      alt: "Advanced Vastu Course certificate",
+    },
+    {
+      src: "/IIVC-XN-2026-00051-professional-129-certificate.jpg.jpeg",
+      title: "Professional Vastu Course",
+      alt: "Professional Vastu Course certificate",
+    },
+  ];
 
   return (
     <section id="achievements" className="achievements section-pad">
@@ -196,24 +214,16 @@ function Achievements() {
         light
       />
       <div className="award-grid">
-        {siteContent.achievements.items.map((award, index) => (
-          <article className="award" key={award}>
+        {certificates.map((certificate) => (
+          <article className="award" key={certificate.src}>
             <div className="award-art">
-              {index === 2 ? (
-                <img
-                  className="award-trophy-image"
-                  src="/trofiy.jpg"
-                  alt={award}
-                />
-              ) : (
-                <img
-                  className="award-certificate-image"
-                  src="/board.jpg"
-                  alt={award}
-                />
-              )}
+              <img
+                className="award-certificate-image"
+                src={certificate.src}
+                alt={certificate.alt}
+              />
             </div>
-            <span className="award-caption">{award}</span>
+            <span className="award-caption">{certificate.title}</span>
           </article>
         ))}
       </div>
@@ -731,6 +741,7 @@ export default function Home() {
         <Press />
         <Media />
         <Testimonials />
+        <HomeBlogSection />
         <FAQ />
         <Closing />
         <Contact />

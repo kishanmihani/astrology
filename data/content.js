@@ -96,6 +96,7 @@ export const siteContent = {
     { label: "Services", href: "#services" },
     { label: "Media", href: "#media" },
     { label: "Testimonials", href: "#testimonials" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact Us", href: "#contact" },
   ],
   hero: {
@@ -161,15 +162,9 @@ export const siteContent = {
     action: "Get to know us",
   },
   achievements: {
-    description: "Recognition for dedicated service in the field of Astrology, Vastu & Palmistry",
+    description: "Basic, advanced and professional Vastu course certificates",
     title: "Certificates & Achievements",
-    items: [
-      "Certificate of Excellence in Vedic Astrology",
-      "Certified Vastu Consultant",
-      "Jyotish Achievement Award",
-      "Certificate in Palmistry & Predictive Arts",
-      "Astrology Service Excellence Award",
-    ],
+    items: ["Basic Vastu Course", "Advanced Vastu Course", "Professional Vastu Course"],
   },
   press: {
     title: "As Seen In / Featured On",

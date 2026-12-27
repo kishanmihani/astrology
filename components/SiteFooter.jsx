@@ -4,10 +4,12 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useSiteContent } from "./SiteContentProvider";
 import { getServiceHref } from "../data/service-pages";
+import PageSeoSection from "./PageSeoSection";
 
 const quickLinks = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Certificates & Achievements", href: "#achievements" },
   { label: "Media Coverage", href: "#media" },
   { label: "Testimonials", href: "#testimonials" },
@@ -24,7 +26,9 @@ export default function SiteFooter() {
   }
 
   return (
-    <footer className="site-footer">
+    <>
+      <PageSeoSection />
+      <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-intro">
           <a className="brand footer-brand" href={resolveHref("#home")}>
@@ -90,5 +94,6 @@ export default function SiteFooter() {
         </a>
       </div>
     </footer>
+    </>
   );
 }

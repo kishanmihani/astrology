@@ -3,9 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { adminUi } from "../../data/content";
 import AdminVisualEditor from "../../components/AdminVisualEditor";
+import BlogEditorModal from "../../components/BlogEditorModal";
+import SeoSectionModal from "../../components/SeoSectionModal";
 
 const PAGE_TABS = [
   { id: "site", label: "Home & Site" },
+  { id: "blogs", label: "Blog Posts" },
+  { id: "seo", label: "SEO Sections" },
   { id: "service:astrology", label: "Astrology Page" },
   { id: "service:vastu", label: "Vastu Page" },
   { id: "service:palm-reading", label: "Palm Reading Page" },
@@ -32,6 +36,12 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [blogsList, setBlogsList] = useState([]);
+  const [blogModalState, setBlogModalState] = useState(null);
+  const [blogDeletingId, setBlogDeletingId] = useState("");
+  const [seoList, setSeoList] = useState([]);
+  const [seoModalState, setSeoModalState] = useState(null);
+  const [seoDeletingId, setSeoDeletingId] = useState("");
 
   const activeCities = useMemo(() => {
     if (!pagesMeta || !activeTab.startsWith("location:")) return [];
@@ -41,6 +51,8 @@ export default function AdminPage() {
 
   const previewHref = useMemo(() => {
     if (activeTab === "site") return "/";
+    if (activeTab === "blogs") return "/blog";
+    if (activeTab === "seo") return "/";
     if (activeTab.startsWith("service:")) return `/${activeTab.split(":")[1]}`;
     if (activeTab.startsWith("location:")) {
       const service = activeTab.split(":")[1];
@@ -137,6 +149,36 @@ export default function AdminPage() {
     }
   }
 
+  async function fetchBlogsForAdmin() {
+    setLoadingTarget(true);
+    setError("");
+    try {
+      const res = await fetch("/api/blogs", { cache: "no-store" });
+      if (!res.ok) throw new Error("Could not load blogs.");
+      const data = await res.json();
+      setBlogsList(Array.isArray(data.blogs) ? data.blogs : []);
+    } catch (err) {
+      setError(err.message || "Could not load blogs.");
+    } finally {
+      setLoadingTarget(false);
+    }
+  }
+
+  async function fetchSeoForAdmin() {
+    setLoadingTarget(true);
+    setError("");
+    try {
+      const res = await fetch("/api/seo-sections?path=all", { cache: "no-store" });
+      if (!res.ok) throw new Error("Could not load SEO sections.");
+      const data = await res.json();
+      setSeoList(Array.isArray(data.sections) ? data.sections : []);
+    } catch (err) {
+      setError(err.message || "Could not load SEO sections.");
+    } finally {
+      setLoadingTarget(false);
+    }
+  }
+
   function handleTabChange(nextTab) {
     setActiveTab(nextTab);
     setSaved(false);
@@ -147,6 +189,16 @@ export default function AdminPage() {
       if (siteContent) {
         setJsonDraft(JSON.stringify(siteContent[section], null, 2));
       }
+      return;
+    }
+
+    if (nextTab === "blogs") {
+      fetchBlogsForAdmin();
+      return;
+    }
+
+    if (nextTab === "seo") {
+      fetchSeoForAdmin();
       return;
     }
 
@@ -401,6 +453,259 @@ export default function AdminPage() {
             {error && <p className="admin-error" role="alert">{error}</p>}
             {saved && <p className="admin-success" role="status">{adminUi.savedMessage}</p>}
 
+            {activeTab === "blogs" ? (
+              <div className="admin-blog-manager">
+                <div className="admin-editing-bar">
+                  <span>
+                    Managing: <strong>Blog Posts ({blogsList.length})</strong>
+                  </span>
+                  <div className="admin-blog-bar-actions">
+                    <button
+                      type="button"
+                      className="button button--gold"
+                      onClick={() => setBlogModalState({ post: null, mode: "edit" })}
+                    >
+                      + Add New Blog
+                    </button>
+                    <a
+                      href="/blog"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="admin-back-link"
+                    >
+                      Open /blog ↗
+                    </a>
+                  </div>
+                </div>
+
+                {loadingTarget ? (
+                  <div className="admin-status" role="status">
+                    Loading blog posts from MongoDB…
+                  </div>
+                ) : blogsList.length === 0 ? (
+                  <div className="admin-status">
+                    No blog posts yet. Click &ldquo;+ Add New Blog&rdquo; to create one.
+                  </div>
+                ) : (
+                  <div className="admin-blog-list">
+                    {blogsList.map((post) => {
+                      const postId = post.id || post.slug;
+                      return (
+                        <div key={postId} className="admin-blog-row">
+                          <img
+                            src={post.bannerImage}
+                            alt={post.title}
+                            className="admin-blog-thumb"
+                          />
+                          <div className="admin-blog-info">
+                            <div className="admin-blog-title-line">
+                              <strong>{post.title}</strong>
+                              <span
+                                className={
+                                  post.status === "draft"
+                                    ? "blog-draft-badge"
+                                    : "blog-published-badge"
+                                }
+                              >
+                                {post.status === "draft" ? "Draft" : "Published"}
+                              </span>
+                            </div>
+                            <small>
+                              {post.category} • {post.dateDisplay} • {post.readTime}
+                            </small>
+                          </div>
+                          <div className="admin-blog-row-actions">
+                            <button
+                              type="button"
+                              className="blog-action-btn"
+                              onClick={() =>
+                                setBlogModalState({ post, mode: "preview" })
+                              }
+                            >
+                              Preview
+                            </button>
+                            <button
+                              type="button"
+                              className="blog-action-btn"
+                              onClick={() =>
+                                setBlogModalState({ post, mode: "edit" })
+                              }
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="blog-action-btn blog-action-btn--danger"
+                              disabled={blogDeletingId === postId}
+                              onClick={async () => {
+                                if (!window.confirm(`Delete "${post.title}"?`)) {
+                                  return;
+                                }
+                                setBlogDeletingId(postId);
+                                try {
+                                  const res = await fetch(
+                                    `/api/blogs/${encodeURIComponent(postId)}`,
+                                    { method: "DELETE" },
+                                  );
+                                  if (!res.ok) {
+                                    const d = await res.json();
+                                    throw new Error(d.error || "Delete failed.");
+                                  }
+                                  await fetchBlogsForAdmin();
+                                } catch (err) {
+                                  setError(err.message || "Delete failed.");
+                                } finally {
+                                  setBlogDeletingId("");
+                                }
+                              }}
+                            >
+                              {blogDeletingId === postId ? "Deleting..." : "Delete"}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {blogModalState && (
+                  <BlogEditorModal
+                    initialPost={blogModalState.post}
+                    initialMode={blogModalState.mode}
+                    onClose={() => setBlogModalState(null)}
+                    onSaved={async () => {
+                      setBlogModalState(null);
+                      setSaved(true);
+                      await fetchBlogsForAdmin();
+                    }}
+                  />
+                )}
+              </div>
+            ) : activeTab === "seo" ? (
+              <div className="admin-blog-manager">
+                <div className="admin-editing-bar">
+                  <span>
+                    Managing: <strong>Page SEO Headings &amp; Paragraphs ({seoList.length})</strong>
+                  </span>
+                  <div className="admin-blog-bar-actions">
+                    <button
+                      type="button"
+                      className="button button--gold"
+                      onClick={() => setSeoModalState({ section: null, mode: "edit" })}
+                    >
+                      + Add SEO Section
+                    </button>
+                  </div>
+                </div>
+
+                {loadingTarget ? (
+                  <div className="admin-status" role="status">
+                    Loading SEO sections from MongoDB…
+                  </div>
+                ) : seoList.length === 0 ? (
+                  <div className="admin-status">
+                    No SEO sections yet. Click &ldquo;+ Add SEO Section&rdquo; or add one directly on any page.
+                  </div>
+                ) : (
+                  <div className="admin-blog-list">
+                    {seoList.map((item) => (
+                      <div key={item.id} className="admin-blog-row">
+                        <div className="admin-blog-info">
+                          <div className="admin-blog-title-line">
+                            <strong>{item.heading}</strong>
+                            <span className="seo-path-pill">{item.pagePath}</span>
+                            <span
+                              className={
+                                item.status === "draft"
+                                  ? "blog-draft-badge"
+                                  : "blog-published-badge"
+                              }
+                            >
+                              {item.status === "draft" ? "Draft" : "Published"}
+                            </span>
+                          </div>
+                          <small>
+                            {(item.paragraphs?.[0] || "").slice(0, 120)}
+                            {(item.paragraphs?.[0] || "").length > 120 ? "…" : ""}
+                          </small>
+                        </div>
+                        <div className="admin-blog-row-actions">
+                          <a
+                            href={item.pagePath}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="blog-action-btn"
+                          >
+                            Open Page ↗
+                          </a>
+                          <button
+                            type="button"
+                            className="blog-action-btn"
+                            onClick={() =>
+                              setSeoModalState({ section: item, mode: "preview" })
+                            }
+                          >
+                            Preview
+                          </button>
+                          <button
+                            type="button"
+                            className="blog-action-btn"
+                            onClick={() =>
+                              setSeoModalState({ section: item, mode: "edit" })
+                            }
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="blog-action-btn blog-action-btn--danger"
+                            disabled={seoDeletingId === item.id}
+                            onClick={async () => {
+                              if (!window.confirm(`Delete "${item.heading}"?`)) {
+                                return;
+                              }
+                              setSeoDeletingId(item.id);
+                              try {
+                                const res = await fetch(
+                                  `/api/seo-sections/${encodeURIComponent(item.id)}`,
+                                  { method: "DELETE" },
+                                );
+                                if (!res.ok) {
+                                  const d = await res.json();
+                                  throw new Error(d.error || "Delete failed.");
+                                }
+                                await fetchSeoForAdmin();
+                              } catch (err) {
+                                setError(err.message || "Delete failed.");
+                              } finally {
+                                setSeoDeletingId("");
+                              }
+                            }}
+                          >
+                            {seoDeletingId === item.id ? "Deleting..." : "Delete"}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {seoModalState && (
+                  <SeoSectionModal
+                    initialSection={seoModalState.section}
+                    defaultPagePath={seoModalState.section?.pagePath || "/"}
+                    allowPathEdit
+                    initialMode={seoModalState.mode}
+                    onClose={() => setSeoModalState(null)}
+                    onSaved={async () => {
+                      setSeoModalState(null);
+                      setSaved(true);
+                      await fetchSeoForAdmin();
+                    }}
+                  />
+                )}
+              </div>
+            ) : (
             <form className="admin-form" onSubmit={handleSave}>
               <div className="admin-toolbar">
                 {activeTab === "site" && (
@@ -501,6 +806,7 @@ export default function AdminPage() {
                 </a>
               </div>
             </form>
+            )}
           </section>
         )}
 
