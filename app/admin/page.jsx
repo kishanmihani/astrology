@@ -376,13 +376,18 @@ export default function AdminPage() {
             ← {adminUi.previewAction}
           </a>
           {status === "signedIn" && (
-            <button
-              className="button admin-button-secondary"
-              type="button"
-              onClick={handleLogout}
-            >
-              {adminUi.logoutAction}
-            </button>
+            <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <a className="button button--gold" href="/dashboard">
+                Open Dashboard
+              </a>
+              <button
+                className="button admin-button-secondary"
+                type="button"
+                onClick={handleLogout}
+              >
+                {adminUi.logoutAction}
+              </button>
+            </div>
           )}
         </div>
 
