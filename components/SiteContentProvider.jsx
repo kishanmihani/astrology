@@ -11,7 +11,6 @@ export function useSiteContent() {
 
 export default function SiteContentProvider({ children }) {
   const [content, setContent] = useState(siteContent);
-  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -31,9 +30,6 @@ export default function SiteContentProvider({ children }) {
       })
       .catch((error) => {
         console.error("Could not load saved site content.", error);
-        if (active) {
-          setLoadError(true);
-        }
       });
 
     return () => {
@@ -62,11 +58,6 @@ export default function SiteContentProvider({ children }) {
   return (
     <SiteContentContext.Provider value={content}>
       <div className="site-content-root" style={themeStyle}>
-        {loadError && (
-          <div className="content-load-error" role="alert">
-            {siteContent.ui.contentLoadError}
-          </div>
-        )}
         {children}
       </div>
     </SiteContentContext.Provider>
