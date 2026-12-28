@@ -16,7 +16,7 @@ export async function POST(request) {
     return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   }
 
-  const configurationError = getAdminConfigurationError();
+  const configurationError = await getAdminConfigurationError();
   if (configurationError) {
     return NextResponse.json(
       { error: adminUi.errors.configMissing },
@@ -38,14 +38,14 @@ export async function POST(request) {
   const username = typeof credentials.username === "string" ? credentials.username : "";
   const password = typeof credentials.password === "string" ? credentials.password : "";
 
-  if (!credentialsMatch(username, password)) {
+  if (!(await credentialsMatch(username, password))) {
     return NextResponse.json({ error: adminUi.errors.loginFailed }, { status: 401 });
   }
 
   const response = NextResponse.json({ authenticated: true });
   response.cookies.set(
     ADMIN_SESSION_COOKIE,
-    createAdminSession(username),
+    await createAdminSession(username),
     {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
