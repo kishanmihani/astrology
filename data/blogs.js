@@ -5,7 +5,7 @@ export const blogCategories = [
   "Lifestyle",
 ];
 
-export const blogPosts = [
+export const blogPosts =  [
   {
     slug: "vastu-tips-for-a-happy-and-prosperous-home",
     title: "Vastu Tips for a Happy and Prosperous Home",
