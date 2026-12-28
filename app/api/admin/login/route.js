@@ -19,7 +19,7 @@ export async function POST(request) {
   const configurationError = await getAdminConfigurationError();
   if (configurationError) {
     return NextResponse.json(
-      { error: adminUi.errors.configMissing },
+      { error: configurationError },
       { status: 503 },
     );
   }
