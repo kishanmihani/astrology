@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { PiCalendarDots } from "react-icons/pi";
 import { useSiteContent } from "./SiteContentProvider";
@@ -15,7 +15,7 @@ export default function SiteHeader() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const dropdownRef = useRef(null);
   const homeHref = pathname === "/" ? "#home" : "/#home";
-  const contactHref = pathname === "/" ? "#contact" : "/#contact";
+  const contactHref = "/contact";
   const isServiceRoute =
     pathname === "/astrology" ||
     pathname.startsWith("/astrology/") ||
@@ -57,7 +57,7 @@ export default function SiteHeader() {
           </p>
           <div className="top-contact">
             <a href={`tel:${siteContent.contact.phoneLink}`}>
-              <PiCalendarDots size={14} /> {siteContent.contact.phoneDisplay}
+              <Phone size={13} className="phone-mark" /> {siteContent.contact.phoneDisplay}
             </a>
             <a
               href={`${siteContent.contact.whatsappLink}?text=${encodeURIComponent(
@@ -66,10 +66,10 @@ export default function SiteHeader() {
               target="_blank"
               rel="noreferrer"
             >
-              <FaWhatsapp size={14} /> {siteContent.topBar.whatsappAction}
+              <FaWhatsapp size={14} className="whatsapp-mark" /> {siteContent.topBar.whatsappAction}
             </a>
             <a className="top-book" href={contactHref}>
-              {siteContent.topBar.bookingAction}
+              <PiCalendarDots size={14} /> {siteContent.topBar.bookingAction}
             </a>
           </div>
         </div>
@@ -116,11 +116,17 @@ export default function SiteHeader() {
             const isActive =
               item.href === "/about"
                 ? pathname === "/about"
-                : item.href === "/blog"
-                  ? pathname === "/blog" || pathname.startsWith("/blog/")
-                  : item.href === "#home"
-                    ? pathname === "/"
-                    : item.label === "Services" && isServiceRoute;
+                : item.href === "/media"
+                  ? pathname === "/media"
+                  : item.href === "/testimonials"
+                    ? pathname === "/testimonials"
+                    : item.href === "/contact"
+                      ? pathname === "/contact"
+                      : item.href === "/blog"
+                        ? pathname === "/blog" || pathname.startsWith("/blog/")
+                        : item.href === "#home"
+                          ? pathname === "/"
+                          : item.label === "Services" && isServiceRoute;
 
             if (item.label === "Services") {
               return (

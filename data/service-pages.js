@@ -53,7 +53,7 @@ export const servicePages = {
       secondaryAction: "Chat on WhatsApp",
       quote: "Good Vastu\nBrings Peace\nand Prosperity.",
       quoteAuthor: "— Pandit Krishna Sharma",
-      image: "/Home.png",
+      image: "/home.webp",
       imageAlt: "Pandit Krishna Sharma with a glowing golden house and Vastu compass",
     },
     servicesSection: {
@@ -186,7 +186,7 @@ export const servicePages = {
       secondaryAction: "Chat on WhatsApp",
       quote: "Your Palm\nholds the key\nto your Future.",
       quoteAuthor: "— Pandit Krishna Sharma",
-      image: "/Home.png",
+      image: "/home.webp",
       imageAlt: "Pandit Krishna Sharma with a glowing golden palm inside a zodiac mandala",
     },
     servicesSection: {
@@ -319,7 +319,7 @@ export const servicePages = {
       secondaryAction: "Chat on WhatsApp",
       quote: "Stars Guide...\nWe Help You\nGrow....",
       quoteAuthor: "— Pandit Krishna Sharma",
-      image: "/Home.png",
+      image: "/home.webp",
       imageAlt: "Pandit Krishna Sharma with a glowing golden Vedic zodiac wheel and planets",
     },
     servicesSection: {

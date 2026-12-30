@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Flower2,
   Phone,
   Play,
   ShieldCheck,
@@ -28,9 +29,9 @@ import { PiCalendarDots } from "react-icons/pi";
 import { getServiceHref } from "../data/service-pages";
 const statIcons = {
   users: UsersRound,
-  user: UserRound,
-  star: Star,
-  sparkles: Sparkles,
+  user: Star,
+  star: ShieldCheck,
+  sparkles: Flower2,
 };
 const testimonialImages = {
   "Rahul Mehta": "/rahul_Mehta.jpg",
@@ -38,13 +39,31 @@ const testimonialImages = {
   "Amit Verma": "/Amit_Verma.jpg",
 };
 
+function renderTwoToneTitle(title) {
+  if (typeof title !== "string") return title;
+  if (title.startsWith("How We ")) {
+    return (
+      <>
+        How We <span className="heading-accent-gold">{title.slice(7)}</span>
+      </>
+    );
+  }
+  if (title.startsWith("Meet ")) {
+    return (
+      <>
+        Meet <span className="heading-accent-maroon">{title.slice(5)}</span>
+      </>
+    );
+  }
+  return title;
+}
+
 function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className={`section-heading ${light ? "section-heading--light" : ""}`}>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="section-heading-title-h2">{title}</h2>
-      {description && <p >{description}</p>}
-      {/* {eyebrow && <span className="eyebrow">{eyebrow}</span>} */}
+      <h2 className="section-heading-title-h2">{renderTwoToneTitle(title)}</h2>
+      {description && <p>{description}</p>}
     </div>
   );
 }
@@ -59,7 +78,26 @@ function Hero() {
         <img src={siteContent.images.hero.src} alt={siteContent.images.hero.alt} />
       </div>
       <div className="hero-content">
-        <p className="hero-eyebrow">{siteContent.hero.eyebrowOne} <FaCircle className="hero-eyebrow-dot" size={6} /> {siteContent.hero.eyebrowTwo} <FaCircle className="hero-eyebrow-dot" size={6} /> {siteContent.hero.eyebrowThree}</p>
+        <p className="hero-eyebrow">
+          <span className="hero-eyebrow-item">
+            <span className="hero-eyebrow-check" aria-hidden="true">
+              <Check size={10} strokeWidth={3} />
+            </span>
+            {siteContent.hero.eyebrowOne}
+          </span>
+          <span className="hero-eyebrow-item">
+            <span className="hero-eyebrow-check" aria-hidden="true">
+              <Check size={10} strokeWidth={3} />
+            </span>
+            {siteContent.hero.eyebrowTwo}
+          </span>
+          <span className="hero-eyebrow-item">
+            <span className="hero-eyebrow-check" aria-hidden="true">
+              <Check size={10} strokeWidth={3} />
+            </span>
+            {siteContent.hero.eyebrowThree}
+          </span>
+        </p>
         <h1>
           {titleLines.map((line, index) => (
             <span className={index === 1 ? "hero-title-accent" : ""} key={`${line}-${index}`}>
@@ -69,9 +107,9 @@ function Hero() {
         </h1>
         <p className="hero-description">{siteContent.hero.description}</p>
         <div className="hero-actions">
-          <a className="button button--gold " href="#contact">
-            <PiCalendarDots size={20} /> {siteContent.hero.primaryAction}
-            {/* <ArrowUpRight size={16} /> */}
+          <a className="button button--gold" href="#contact">
+            <PiCalendarDots size={18} /> {siteContent.hero.primaryAction}
+            <ArrowRight size={16} />
           </a>
           <a
             className="button button--outline"
@@ -131,7 +169,7 @@ function Services() {
                 <strong className="service-title">{service.title}</strong>
                 <span className="service-description">{service.description}</span>
                 <span className="service-link">
-                  {service.linkLabel} <ArrowRight size={14} />
+                  <span className="service-link-text">{service.linkLabel}</span> <ArrowRight size={14} />
                 </span>
               </span>
             </a>
@@ -160,7 +198,7 @@ function About() {
       </div>
       <div className="about-copy">
         <span className="eyebrow">{siteContent.about.eyebrow}</span>
-        <h2>{siteContent.about.title}</h2>
+        <h2>{renderTwoToneTitle(siteContent.about.title)}</h2>
         <p className="about-role">{siteContent.about.role}</p>
         <p className="about-description">{siteContent.about.description}</p>
         <ul className="about-highlights">
@@ -191,18 +229,23 @@ function Achievements() {
   const certificates = [
     {
       src: "/IIVC-XN-2026-00051-basic-17-certificate (1).jpg.jpeg",
-      title: "Basic Vastu Course",
-      alt: "Basic Vastu Course certificate",
+      title: "Foundation Certification in Vastu Shastra (IIVC)",
+      alt: "Foundation Certification in Vastu Shastra (IIVC) certificate",
     },
     {
       src: "/IIVC-XN-2026-00051-advanced-74-certificate (1).jpg.jpeg",
-      title: "Advanced Vastu Course",
-      alt: "Advanced Vastu Course certificate",
+      title: "Vastu Visharad — Advanced Certification (IIVC)",
+      alt: "Vastu Visharad — Advanced Certification (IIVC) certificate",
     },
     {
       src: "/IIVC-XN-2026-00051-professional-129-certificate.jpg.jpeg",
       title: "Professional Vastu Course",
       alt: "Professional Vastu Course certificate",
+    },
+    {
+      src: "/IIVC-XN-2026-00051-remedial-certificate.jpg",
+      title: "Professional Certification (IIVC)",
+      alt: "Professional Certification (IIVC) certificate",
     },
   ];
 
@@ -257,6 +300,34 @@ function Press() {
   );
 }
 
+function toYouTubeEmbedUrl(url, autoplay = false) {
+  if (!url) return "";
+  let embed = url;
+  if (url.includes("youtube.com/shorts/")) {
+    const id = url.split("youtube.com/shorts/")[1].split(/[?#]/)[0];
+    embed = `https://www.youtube.com/embed/${id}`;
+  }
+  if (autoplay && embed.includes("youtube.com/embed/")) {
+    const sep = embed.includes("?") ? "&" : "?";
+    return `${embed}${sep}autoplay=1`;
+  }
+  return embed;
+}
+
+function getYouTubeId(url) {
+  if (!url) return "";
+  if (url.includes("youtube.com/shorts/")) {
+    return url.split("youtube.com/shorts/")[1].split(/[?#]/)[0];
+  }
+  if (url.includes("youtube.com/embed/")) {
+    return url.split("youtube.com/embed/")[1].split(/[?#]/)[0];
+  }
+  if (url.includes("youtu.be/")) {
+    return url.split("youtu.be/")[1].split(/[?#]/)[0];
+  }
+  return "";
+}
+
 function Media() {
   const siteContent = useSiteContent();
   const [activeVideo, setActiveVideo] = useState(null);
@@ -277,6 +348,7 @@ function Media() {
   return (
     <section id="media" className="media-section section-pad">
       <SectionHeading
+        eyebrow="Media & Videos"
         title={siteContent.media.title}
         description={siteContent.media.description}
       />
@@ -295,76 +367,36 @@ function Media() {
           {visibleItems.map((item, index) => {
             const image = siteContent.images.media[(offset + index) % items.length];
             const videoIndex = (offset + index) % items.length;
-
-            if (item.videoUrl) {
-              const isYouTubeEmbed =
-                item.videoUrl.includes("youtube.com/embed/") ||
-                item.videoUrl.includes("youtube-nocookie.com/embed/");
-
-              return (
-                <div className="media-card" key={`${item.title}-${item.type}`}>
-                  <span className="media-thumbnail media-thumbnail--player">
-                    {isYouTubeEmbed ? (
-                      <iframe
-                        className="media-embedded-player"
-                        src={item.videoUrl}
-                        title={item.title}
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      />
-                    ) : (
-                      <video
-                        className="media-embedded-player"
-                        controls
-                        playsInline
-                        src={item.videoUrl}
-                      />
-                    )}
-                    <button
-                      className="media-mobile-poster"
-                      type="button"
-                      aria-label={`Play ${item.title}`}
-                      onClick={() => setActiveVideo(videoIndex)}
-                    >
-                      <img
-                        className="media-image"
-                        src={image.src}
-                        alt=""
-                        aria-hidden="true"
-                        style={{ objectPosition: image.position }}
-                      />
-                      <span className="play-button">
-                        <Play size={18} fill="currentColor" />
-                      </span>
-                    </button>
-                  </span>
-                  <span className="media-title">{item.title}</span>
-                  <span className="media-type">({item.type})</span>
-                </div>
-              );
-            }
+            const ytId = getYouTubeId(item.videoUrl);
+            const thumbSrc = ytId
+              ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+              : image.src;
 
             return (
               <button
+                type="button"
                 className="media-card"
-                key={`${item.title}-${item.type}`}
+                key={`${item.title}-${item.type}-${videoIndex}`}
                 onClick={() => setActiveVideo(videoIndex)}
               >
-                <span className="media-thumbnail">
+                <span className="media-thumbnail media-thumbnail--portrait">
                   <img
                     className="media-image"
-                    src={image.src}
-                    alt={image.alt}
-                    style={{ objectPosition: image.position }}
+                    src={thumbSrc}
+                    alt={item.title}
+                    style={ytId ? undefined : { objectPosition: image.position }}
                   />
+                  <span className="media-badge">{item.type}</span>
                   <span className="play-button">
-                    <Play size={16} fill="currentColor" />
+                    <Play size={18} fill="currentColor" />
                   </span>
                 </span>
-                <span className="media-title">{item.title}</span>
-                <span className="media-type">({item.type})</span>
+                <span className="media-card-copy">
+                  <span className="media-title">{item.title}</span>
+                  <span className="media-watch-cue">
+                    Watch Short <ArrowRight size={13} />
+                  </span>
+                </span>
               </button>
             );
           })}
@@ -390,6 +422,11 @@ function Media() {
           />
         ))}
       </div>
+      <div className="media-view-all">
+        <a className="button button--gold" href="/media">
+          View All Videos &amp; Media <ArrowRight size={16} />
+        </a>
+      </div>
       {activeVideo !== null && (
         <div className="video-dialog" role="dialog" aria-modal="true" aria-label={siteContent.ui.videoPreview}>
           <div className="video-dialog-card">
@@ -400,13 +437,13 @@ function Media() {
             >
               <X size={21} />
             </button>
-            <div className="video-dialog-art">
+            <div className="video-dialog-art video-dialog-art--short">
               {items[activeVideo].videoUrl ? (
-                items[activeVideo].videoUrl.includes("youtube.com/embed/") ||
-                items[activeVideo].videoUrl.includes("youtube-nocookie.com/embed/") ? (
+                toYouTubeEmbedUrl(items[activeVideo].videoUrl, true).includes("youtube.com/embed/") ||
+                toYouTubeEmbedUrl(items[activeVideo].videoUrl, true).includes("youtube-nocookie.com/embed/") ? (
                   <iframe
                     className="video-player"
-                    src={items[activeVideo].videoUrl}
+                    src={toYouTubeEmbedUrl(items[activeVideo].videoUrl, true)}
                     title={items[activeVideo].title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -416,6 +453,7 @@ function Media() {
                   <video
                     className="video-player"
                     controls
+                    autoPlay
                     playsInline
                     src={items[activeVideo].videoUrl}
                   />

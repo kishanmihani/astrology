@@ -26,7 +26,18 @@ function AboutPageContent() {
           </div>
           <div className="about-copy">
             <span className="eyebrow">{siteContent.about.eyebrow}</span>
-            <h2 id="about-page-title">{siteContent.about.title}</h2>
+            <h2 id="about-page-title">
+              {siteContent.about.title.startsWith("Meet ") ? (
+                <>
+                  Meet{" "}
+                  <span className="heading-accent-maroon">
+                    {siteContent.about.title.slice(5)}
+                  </span>
+                </>
+              ) : (
+                siteContent.about.title
+              )}
+            </h2>
             <p className="about-role">{siteContent.about.role}</p>
             <p className="about-description">{siteContent.about.description}</p>
             <ul className="about-highlights">

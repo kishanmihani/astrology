@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { siteContent } from "../data/content";
+import PageLoader from "./PageLoader";
+import GsapAnimator from "./GsapAnimator";
 
 const SiteContentContext = createContext(siteContent);
 
@@ -58,6 +60,8 @@ export default function SiteContentProvider({ children }) {
   return (
     <SiteContentContext.Provider value={content}>
       <div className="site-content-root" style={themeStyle}>
+        <PageLoader />
+        <GsapAnimator />
         {children}
       </div>
     </SiteContentContext.Provider>

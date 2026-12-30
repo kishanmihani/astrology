@@ -20,7 +20,7 @@ export const siteContent = {
   },
   images: {
     hero: {
-      src: "/Home.png",
+      src: "/home.webp",
       alt: "Astrologer in a golden zodiac temple",
     },
     about: {
@@ -94,15 +94,15 @@ export const siteContent = {
     { label: "Home", href: "#home" },
     { label: "About Us", href: "/about" },
     { label: "Services", href: "#services" },
-    { label: "Media", href: "#media" },
-    { label: "Testimonials", href: "#testimonials" },
+    { label: "Media", href: "/media" },
+    { label: "Testimonials", href: "/testimonials" },
     { label: "Blog", href: "/blog" },
-    { label: "Contact Us", href: "#contact" },
+    { label: "Contact Us", href: "/contact" },
   ],
   hero: {
-    eyebrowOne: "Find clarity",
-   eyebrowTwo:"Remove obstacles",
-   eyebrowThree:"Attract prosperity",
+    eyebrowOne: "Find Clarity",
+    eyebrowTwo: "Remove Obstacles",
+    eyebrowThree: "Attract Prosperity",
     title: "Guidance for a\nBalanced & Prosperous Life",
     description:
       "With the wisdom of Astrology, the science of Vastu and the insights of Palm Reading, get practical solutions for your life, career, health, relationships and more.",
@@ -162,9 +162,14 @@ export const siteContent = {
     action: "Get to know us",
   },
   achievements: {
-    description: "Basic, advanced and professional Vastu course certificates",
+    description: "Basic, advanced, professional and remedial Vastu course certificates",
     title: "Certificates & Achievements",
-    items: ["Basic Vastu Course", "Advanced Vastu Course", "Professional Vastu Course"],
+    items: [
+      "Foundation Certification in Vastu Shastra (IIVC)",
+      "Vastu Visharad — Advanced Certification (IIVC)",
+      "Professional Vastu Course",
+      "Professional Certification (IIVC)",
+    ],
   },
   press: {
     title: "As Seen In / Featured On",
@@ -176,23 +181,23 @@ export const siteContent = {
     items: [
       {
         title: "Astrology Tips for Career Growth",
-        type: "TV Interview",
-        videoUrl: "https://www.youtube.com/embed/Zvt97BtYXgM?si=ONCThYD2XPyPjd8m",
+        type: "YouTube Short",
+        videoUrl: "https://www.youtube.com/embed/hrz7nCw7VmY",
       },
       {
         title: "Vastu Remedies for Home Prosperity",
-        type: "Media Talk",
-        videoUrl: "https://www.youtube.com/embed/Zvt97BtYXgM?si=ONCThYD2XPyPjd8m",
+        type: "YouTube Short",
+        videoUrl: "https://www.youtube.com/embed/iUdN2QS6GmA",
       },
       {
-        title: "Client Testimonial",
-        type: "Life Transformation",
-        videoUrl: "https://www.youtube.com/embed/Zvt97BtYXgM?si=ONCThYD2XPyPjd8m",
+        title: "Vedic Guidance & Daily Remedies",
+        type: "YouTube Short",
+        videoUrl: "https://www.youtube.com/embed/-5wRjJ8wDBs",
       },
       {
-        title: "Client Testimonial",
-        type: "Career & Financial Growth",
-        videoUrl: "https://www.youtube.com/embed/Zvt97BtYXgM?si=ONCThYD2XPyPjd8m",
+        title: "Palm Reading & Life Insights",
+        type: "YouTube Short",
+        videoUrl: "https://www.youtube.com/embed/Tz_PL7AmCys",
       },
     ],
   },

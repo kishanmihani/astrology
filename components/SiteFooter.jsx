@@ -11,10 +11,10 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Certificates & Achievements", href: "#achievements" },
-  { label: "Media Coverage", href: "#media" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Media Coverage", href: "/media" },
+  { label: "Testimonials", href: "/testimonials" },
   { label: "FAQ", href: "#faq" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export default function SiteFooter() {
