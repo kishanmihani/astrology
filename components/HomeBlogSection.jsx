@@ -49,7 +49,7 @@ export default function HomeBlogSection() {
         {topBlogs.map((post) => (
           <article key={post.id || post.slug} className="home-blog-card">
             <Link
-              href={`/blog?post=${encodeURIComponent(post.slug)}`}
+              href={`/blog/${encodeURIComponent(post.slug)}`}
               className="home-blog-thumb-wrap"
             >
               <img
@@ -76,7 +76,7 @@ export default function HomeBlogSection() {
               </div>
 
               <h3 className="home-blog-title">
-                <Link href={`/blog?post=${encodeURIComponent(post.slug)}`}>
+                <Link href={`/blog/${encodeURIComponent(post.slug)}`}>
                   {post.title}
                 </Link>
               </h3>
@@ -84,7 +84,7 @@ export default function HomeBlogSection() {
               <p className="home-blog-excerpt">{post.excerpt}</p>
 
               <Link
-                href={`/blog?post=${encodeURIComponent(post.slug)}`}
+                href={`/blog/${encodeURIComponent(post.slug)}`}
                 className="home-blog-read-link"
               >
                 Read More <ArrowRight size={14} aria-hidden="true" />

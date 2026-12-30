@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -411,7 +412,11 @@ function BlogPageContent({ initialBlogs, initialAuthenticated }) {
                           <span className="blog-date-year">{post.year}</span>
                         </div>
                         <div className="blog-card-heading">
-                          <h2 className="blog-card-title">{post.title}</h2>
+                          <h2 className="blog-card-title">
+                            <Link href={`/blog/${encodeURIComponent(post.slug)}`}>
+                              {post.title}
+                            </Link>
+                          </h2>
                           <div className="blog-card-meta">
                             <span>
                               <User size={14} aria-hidden="true" />
@@ -436,13 +441,16 @@ function BlogPageContent({ initialBlogs, initialAuthenticated }) {
                       </header>
 
                       {/* Featured Banner Image */}
-                      <div className="blog-banner-wrap">
+                      <Link
+                        href={`/blog/${encodeURIComponent(post.slug)}`}
+                        className="blog-banner-wrap blog-banner-link"
+                      >
                         <img
                           src={post.bannerImage}
                           alt={post.bannerAlt || post.title}
                           className="blog-banner-img"
                         />
-                      </div>
+                      </Link>
 
                       {/* Excerpt */}
                       <p className="blog-excerpt">{post.excerpt}</p>
@@ -464,17 +472,13 @@ function BlogPageContent({ initialBlogs, initialAuthenticated }) {
                               </li>
                             ))}
                           </ul>
-                          <button
-                            type="button"
+                          <Link
+                            href={`/blog/${encodeURIComponent(post.slug)}`}
                             className="blog-read-more-btn"
-                            aria-expanded={isExpanded}
-                            onClick={() =>
-                              setExpandedSlug(isExpanded ? null : post.slug)
-                            }
                           >
-                            {isExpanded ? "Show Less" : "Read More"}
+                            Read More
                             <ArrowRight size={15} aria-hidden="true" />
-                          </button>
+                          </Link>
                         </div>
 
                         <div className="blog-secondary-img-wrap">

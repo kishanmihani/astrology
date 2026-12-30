@@ -119,7 +119,7 @@ function Hero() {
             target="_blank"
             rel="noreferrer"
           >
-            <FaWhatsapp size={16} /> {siteContent.hero.secondaryAction}
+            <FaWhatsapp size={16} className="hero-wa-icon" /> {siteContent.hero.secondaryAction}
           </a>
         </div>
         <div className="hero-stats">

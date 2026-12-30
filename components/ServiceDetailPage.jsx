@@ -132,7 +132,14 @@ function ServiceDetailContent({ data }) {
         {/* HERO SECTION */}
         <section className={`svc-hero svc-hero--${data.slug}`}>
           <div className="svc-hero-media" aria-hidden="true">
-            <img src={data.hero.image} alt={data.hero.imageAlt} />
+            <img
+              src={data.hero.image}
+              alt={data.hero.imageAlt}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = `/services/${data.slug === "palm-reading" ? "palm" : data.slug}-hero-bg.jpg`;
+              }}
+            />
           </div>
           <div className="svc-hero-scrim" aria-hidden="true" />
 
