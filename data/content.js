@@ -80,9 +80,9 @@ export const siteContent = {
     mark: "ॐ",
   },
   contact: {
-    phoneDisplay: "+91 99773 05440",
-    phoneLink: "+919977305440",
-    whatsappLink: "https://wa.me/919977305440",
+    phoneDisplay: "+91 80104 77793",
+    phoneLink: "+918010477793",
+    whatsappLink: "https://wa.me/918010477793",
     email: "hello@krishnasharma.example",
     location: "Available across India & worldwide",
   },

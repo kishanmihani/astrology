@@ -1698,9 +1698,9 @@ a.contact-info-card:hover {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fffaf0;
-  border: 1.5px solid rgb(212 150 42 / 45%);
-  box-shadow: 0 6px 20px rgb(90 17 21 / 18%);
+  background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #fde8af 52%, #f6d17a 100%);
+  border: 1.5px solid rgb(212 150 42 / 55%);
+  box-shadow: 0 6px 20px rgb(168 104 18 / 22%);
 }
 
 .page-loader-logo-img {
