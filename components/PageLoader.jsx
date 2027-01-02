@@ -83,7 +83,11 @@ export default function PageLoader() {
         <div ref={ringOuterRef} className="page-loader-ring page-loader-ring--outer" />
         <div ref={ringInnerRef} className="page-loader-ring page-loader-ring--inner" />
         <div ref={coreRef} className="page-loader-core">
-          ॐ
+          <img
+            src="/logo-icon.png"
+            alt="Pandit Krishna Sharma"
+            className="page-loader-logo-img"
+          />
         </div>
       </div>
       <p className="page-loader-brand">Pandit Krishna Sharma</p>
