@@ -20,8 +20,8 @@ export const siteContent = {
   },
   images: {
     hero: {
-      src: "/home.webp",
-      alt: "Astrologer in a golden zodiac temple",
+      src: "/hero-banner.png",
+      alt: "Pandit Krishna Sharma — Vastu Shastra, Astrology & Palmistry Advisor",
     },
     about: {
       src: "/about-pandit-krishna.jpg",

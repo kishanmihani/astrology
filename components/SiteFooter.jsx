@@ -31,12 +31,16 @@ export default function SiteFooter() {
       <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-intro">
-          <a className="brand footer-brand" href={resolveHref("#home")}>
-            <span className="brand-mark">{siteContent.brand.mark}</span>
-            <span>
-              <strong>{siteContent.brand.name}</strong>
-              <small>{siteContent.brand.role}</small>
-            </span>
+          <a
+            className="brand footer-brand"
+            href={resolveHref("#home")}
+            aria-label={`${siteContent.brand.name} ${siteContent.ui.homeLinkLabel}`}
+          >
+            <img
+              src="/logo.png"
+              alt={`${siteContent.brand.name} — ${siteContent.brand.role}`}
+              className="brand-logo footer-brand-logo"
+            />
           </a>
           <h2 className="footer-heading">About Us</h2>
           <p>{siteContent.about.description}</p>

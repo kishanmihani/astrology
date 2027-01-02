@@ -184,6 +184,14 @@ textarea:focus-visible {
   gap: 12px;
 }
 
+.brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: min(290px, 62vw);
+  object-fit: contain;
+}
+
 .brand-mark {
   width: 44px;
   height: 44px;
@@ -2224,6 +2232,11 @@ img.avatar {
   margin-bottom: 21px;
 }
 
+.footer-brand-logo {
+  height: 52px;
+  max-width: min(320px, 100%);
+}
+
 .footer-brand strong {
   color: #1f120c;
 }
@@ -3070,6 +3083,11 @@ img.avatar {
     gap: 9px;
   }
 
+  .brand-logo {
+    height: 38px;
+    max-width: min(240px, 66vw);
+  }
+
   .brand-mark {
     width: 39px;
     height: 39px;
@@ -3152,7 +3170,7 @@ img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 86% center;
+    object-position: 71% center;
   }
 
   .hero-content {

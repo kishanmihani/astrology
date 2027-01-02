@@ -84,11 +84,11 @@ export default function SiteHeader() {
             setServicesOpen(false);
           }}
         >
-          <span className="brand-mark">{siteContent.brand.mark}</span>
-          <span>
-            <strong>{siteContent.brand.name}</strong>
-            <small>{siteContent.brand.role}</small>
-          </span>
+          <img
+            src="/logo.png"
+            alt={`${siteContent.brand.name} — ${siteContent.brand.role}`}
+            className="brand-logo"
+          />
         </a>
         <button
           type="button"
